@@ -3,7 +3,7 @@ RUN apt-get update && \
     apt-get install -y libc6-dev && \
     rm -rf /var/lib/apt/lists/*
 
-FROM rust:1.99 AS builder
+FROM rust:1.100 AS builder
 WORKDIR /usr/src/home-assistant-exporter
 COPY . .
 RUN --mount=type=cache,target=/usr/local/cargo/registry \
